@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratch - Infotec</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Cores e Configurações Base (Modo Claro) */
+        :root {
+            --laranja-principal: #FF8C1A;
+            --azul-principal: #4D97FF;
+            --azul-escuro: #3373CC;
+            --branco: #FFFFFF;
+            --cinza-escuro: #575E75;
+            --cinza-claro: #F4F4F4;
+            
+            --bg-body: var(--cinza-claro);
+            --bg-navbar: var(--branco);
+            --bg-card: var(--branco);
+            --text-color: var(--cinza-escuro);
+            --text-title: #11141a;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Variáveis para o Modo Escuro */
+        [data-theme="dark"] {
+            --bg-body: #1e222b;
+            --bg-navbar: #11141a;
+            --bg-card: #252934;
+            --text-color: #c9ccd3;
+            --text-title: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --cinza-claro: #2d323f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho / Navbar */
+        header {
+            background-color: var(--bg-navbar);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--laranja-principal);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            color: var(--azul-principal);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-menu a:hover {
+            color: var(--azul-escuro);
+        }
+
+        /* Botão de Alternar Modo Claro/Escuro */
+        .theme-toggle {
+            background-color: var(--laranja-principal);
+            color: var(--branco);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .theme-toggle:hover {
+            background-color: #e07b12;
+        }
+
+        /* Container Principal */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Destaque / Seção do Guitar Hero (Makey Makey) */
+        .hero-section {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px var(--shadow);
+            margin-bottom: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-content h1 {
+            color: var(--laranja-principal);
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+
+        .hero-content p {
+            margin-bottom: 15px;
+        }
+
+        .hero-options {
+            margin-bottom: 20px;
+            background: var(--cinza-claro);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .hero-options h3 {
+            margin-bottom: 5px;
+            color: var(--text-title);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Título da Seção de Jogos */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-family: 'Inter', sans-serif;
+            color: var(--laranja-principal);
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+        }
+
+        /* Grid de Jogos (15 Blocos) */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .game-card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .game-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .game-info {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-info h3 {
+            font-size: 18px;
+            color: var(--text-title);
+            margin-bottom: 15px;
+        }
+
+        /* Botão Padrão de Jogo */
+        .btn-jogar {
+            display: inline-block;
+            background-color: var(--azul-principal);
+            color: var(--branco);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-jogar:hover {
+            background-color: var(--azul-escuro);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--bg-navbar);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--cinza-claro);
+            box-shadow: 0 -2px 10px var(--shadow);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-content a {
+            color: var(--azul-principal);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-logos {
+            margin-top: 15px;
+            max-width: 100%;
+        }
+
+        .footer-logos img {
+            max-width: 300px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">Scratch</a>
+            <div class="nav-right">
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#jogos">Jogos</a></li>
+                        <li><a href="#redes">Contato</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeBtn">Modo Escuro</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Infotec - Guitar Hero</h1>
+                <p>O Projeto Makey Makey é um jogo criado no Scratch baseado no Guitar Hero, desenvolvido pelos alunos Caio Henrique e Livia Cardia do 3º ano Informática. Ele é dividido em duas opções de jogo:</p>
+                
+                <div class="hero-options">
+                    <h3>Opção 1</h3>
+                    <p>Placa Makey Makey, Cabo USB, Cabos jacaré e Massinha de modelar.</p>
+                </div>
+                
+                <div class="hero-options">
+                    <h3>Opção 2</h3>
+                    <p>Utilizar as setas do teclado:<br>
+                    ▲ Pra cima - Vermelho | ▼ Pra baixo - Amarelo | ► Direita - Azul | ◄ Esquerda - Verde</p>
+                </div>
+                
+                <a href="https://scratch.mit.edu/projects/745861471/fullscreen/" target="_blank" class="btn-jogar">Jogar Destaque</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://tavernf.github.io/scratchFetec/Guitar%20hero.png" alt="Guitar Hero Scratch">
+            </div>
+        </section>
+
+        <section id="jogos">
+            <div class="section-title">
+                <h2>Galeria de Jogos</h2>
+                <p>Aqui estão os 15 jogos que os alunos do 1º Ano Informática para Internet produziram.</p>
+            </div>
+
+            <div class="games-grid">
+                
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Pokemon.png" alt="Pokemon Infinite Fusion" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Pokemon Infinite Fusion</h3>
+                        <a href="https://scratch.mit.edu/projects/1070193438/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Batman.png" alt="Batman Joker's Maze" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Batman Joker's Maze</h3>
+                        <a href="https://scratch.mit.edu/projects/1066982033/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Genio%20quiz.png" alt="Gênio Quiz" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Gênio Quiz</h3>
+                        <a href="https://scratch.mit.edu/projects/1070681588/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Fogoagua.png" alt="Sonic e Mario" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Sonic e Mario</h3>
+                        <a href="https://scratch.mit.edu/projects/1070685533/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Sponja.png" alt="Spongebob Flight" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Spongebob Flight</h3>
+                        <a href="https://scratch.mit.edu/projects/1073877425/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Angry.png" alt="Angry Birds Halloween" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Angry Birds Halloween</h3>
+                        <a href="https://scratch.mit.edu/projects/1064392867/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Mine.png" alt="Super Minecraft Jump" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Super Minecraft Jump</h3>
+                        <a href="https://scratch.mit.edu/projects/1071826286/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Getto.png" alt="Ghetto Heroes" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Ghetto Heroes</h3>
+                        <a href="https://scratch.mit.edu/projects/1070293458/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Dark.png" alt="Dark Ness" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Dark Ness</h3>
+                        <a href="https://scratch.mit.edu/projects/1073390686/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/Tetris.png" alt="Tetris" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Tetris</h3>
+                        <a href="https://scratch.mit.edu/projects/1071804496/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/minecraft.png" alt="Minecraft 2D" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Minecraft 2D</h3>
+                        <a href="https://scratch.mit.edu/projects/1066994031/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/mortal.png" alt="Mortal Kombat" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Mortal Kombat</h3>
+                        <a href="https://scratch.mit.edu/projects/1070549007/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/water.png" alt="Water Sort" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Water Sort</h3>
+                        <a href="https://scratch.mit.edu/projects/1067484457/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/sumbis.png" alt="Zumbis Famintos" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Zumbis Famintos</h3>
+                        <a href="https://scratch.mit.edu/projects/1067544239/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://tavernf.github.io/scratchFetec/sonico.png" alt="Sonic 2" class="game-thumb">
+                    <div class="game-info">
+                        <h3>Sonic 2</h3>
+                        <a href="https://scratch.mit.edu/projects/1067830709/fullscreen/" target="_blank" class="btn-jogar">Jogar</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer id="redes">
+        <div class="footer-content">
+            <p>Projetos desenvolvidos pelas turmas de 1°, 2° e 3° anos do curso de Informática para Internet.</p>
+            <p><a href="https://etecdpm.cps.sp.gov.br/" target="_blank">etecdpm.cps.sp.gov.br</a></p>
+            <div class="footer-logos">
+                <img src="https://tavernf.github.io/scratchFetec/regua_horizontal_logo_horizontal_gov_cps_cor.png" alt="Logos Etec CPS Governo">
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        
+        themeBtn.addEventListener('click', () => {
+            // Verifica o tema atual no atributo data-theme do elemento HTML principal
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                // Altera para Modo Claro
+                document.documentElement.removeAttribute('data-theme');
+                themeBtn.textContent = 'Modo Escuro';
+            } else {
+                // Altera para Modo Escuro
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeBtn.textContent = 'Modo Claro';
+            }
+        });
+    </script>
+</body>
+</html>
